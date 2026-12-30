@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "description": "Format references for the Admin Editor. These files provide structure and detail level only; their facts are never campaign canon.",
+  "references": {
+    "durable_fact.md": ["examples/TEMP_MEMORY.md"],
+    "expiring_fact.md": ["examples/TEMP_MEMORY.md"],
+    "unresolved_question.md": ["examples/TEMP_MEMORY.md"],
+    "pending_commitment.md": ["examples/TEMP_MEMORY.md"],
+    "resource_change.md": ["examples/Ledger Resources.md"],
+    "experiment_entry.md": ["examples/Experimentation Register.md"],
+    "class_entry.md": ["examples/class registry.md"],
+    "class_xp_progression.md": ["examples/class registry.md"],
+    "class_assignment.md": ["examples/status sheet.md"],
+    "class_modifier.md": ["examples/class registry.md"],
+    "branch_entry.md": ["examples/business.md"]
+  },
+  "rules": [
+    "Use references for structure, headings, tables, and detail level only.",
+    "Never copy names, facts, numbers, events, abilities, relationships, locations, or outcomes from a reference.",
+    "If the approved proposal does not establish a detail, write not established or put it in skipped.",
+    "The supplied template and its guidance contract always take priority over the reference."
+  ]
+}

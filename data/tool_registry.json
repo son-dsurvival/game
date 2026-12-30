@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "description": "Allowlisted commands available to the Head Controller. The controller chooses commands dynamically, but scripts, arguments and write metadata come only from this registry.",
+  "commands": {
+    "evidence.build": {
+      "script": "in-game/evidence_bundle.py",
+      "args": [],
+      "writes": true,
+      "needs": [
+        "the player action and relevant specialist scope"
+      ],
+      "description": "Build specialist-specific evidence bundles from the campaign Markdown and indexed headings.",
+      "kind": "game_action"
+    },
+    "specialists.run": {
+      "script": "in-game/specialists.py",
+      "args": [
+        "--prompt",
+        "{player_action}",
+        "--assignment",
+        "{specialist_assignment_path}",
+        "--results",
+        "{specialist_results_path}",
+        "--operation-id",
+        "{operation_id}",
+        "--turn-id",
+        "{turn_id}"
+      ],
+      "writes": true,
+      "needs": [
+        "player action",
+        "specialist assignment containing selected names and evidence",
+        "operation-scoped results path",
+        "operation id",
+        "turn id"
+      ],
+      "description": "Run only the routed specialists against the player action and each specialist's frozen evidence.",
+      "kind": "game_action"
+    },
+    "lead.resolve": {
+      "script": "in-game/lead_resolver.py",
+      "args": [],
+      "writes": true,
+      "needs": [
+        "successful specialist findings"
+      ],
+      "description": "Reconcile specialist findings and character references into one validated action resolution.",
+      "kind": "game_action"
+    },
+    "dice.roll": {
+      "script": "in-game/dice.py",
+      "args": [
+        "--sides",
+        "{sides}",
+        "--count",
+        "{count}"
+      ],
+      "writes": false,
+      "needs": [
+        "number of sides",
+        "number of dice",
+        "originating operation"
+      ],
+      "description": "Generate a random dice result for an originating operation.",
+      "kind": "game_action"
+    },
+    "narration.generate": {
+      "script": "in-game/narrator.py",
+      "args": [],
+      "writes": true,
+      "needs": [
+        "completed lead resolution"
+      ],
+      "description": "Turn an approved lead resolution into player-facing narration and append the result to history.",
+      "kind": "game_action"
+    },
+    "memory.record": {
+      "script": "in-game/recorder.py",
+      "args": [
+        "--turn-id",
+        "{turn_id}"
+      ],
+      "writes": true,
+      "needs": [
+        "completed turn id",
+        "lead resolution and specialist findings"
+      ],
+      "description": "Record important player-known facts from a completed turn in temporary campaign memory.",
+      "kind": "game_action"
+    },
+    "off_screen.actions": {
+      "script": "back-end/progression.py",
+      "args": [
+        "actions"
+      ],
+      "writes": false,
+      "needs": [],
+      "description": "List hidden off-screen actions and whether each is active, completed, or interrupted.",
+      "kind": "instruction"
+    },
+    "progression.report": {
+      "script": "back-end/progression.py",
+      "args": [
+        "report"
+      ],
+      "writes": false,
+      "needs": [],
+      "description": "Show daily counters for people, monsters, beds, and similar progression values.",
+      "kind": "instruction"
+    },
+    "progression.advance": {
+      "script": "back-end/progression.py",
+      "args": [
+        "advance",
+        "{day}"
+      ],
+      "writes": true,
+      "needs": [
+        "day number"
+      ],
+      "description": "Apply one unprocessed day to configured progression counters and history.",
+      "kind": "instruction"
+    },
+    "position.set": {
+      "script": "back-end/progression.py",
+      "args": [
+        "init",
+        "--day",
+        "{day}",
+        "--phase",
+        "{phase}"
+      ],
+      "writes": true,
+      "needs": [
+        "day number",
+        "phase name"
+      ],
+      "description": "Set the current visible day and phase for a new campaign or approved position change.",
+      "kind": "instruction"
+    },
+    "off_screen.add": {
+      "script": "back-end/progression.py",
+      "args": [
+        "add",
+        "--actor",
+        "{actor}",
+        "--action",
+        "{action}",
+        "--phases",
+        "{phases}"
+      ],
+      "writes": true,
+      "needs": [
+        "actor",
+        "action",
+        "phase count",
+        "initialized position",
+        "lead resolution"
+      ],
+      "description": "Start a hidden off-screen action using the latest lead-resolution numbers.",
+      "kind": "instruction"
+    },
+    "off_screen.pass": {
+      "script": "back-end/progression.py",
+      "args": [
+        "pass",
+        "--steps",
+        "{steps}"
+      ],
+      "writes": true,
+      "needs": [
+        "number of phases to pass"
+      ],
+      "description": "Advance the session by phases, update hidden actions, and save the new visible position.",
+      "kind": "instruction"
+    },
+    "off_screen.interrupt": {
+      "script": "back-end/progression.py",
+      "args": [
+        "interrupt",
+        "{action_id}",
+        "--reason",
+        "{reason}"
+      ],
+      "writes": true,
+      "needs": [
+        "action id",
+        "reason"
+      ],
+      "description": "Stop an active hidden off-screen action and record the reason.",
+      "kind": "instruction"
+    },
+    "records.list": {
+      "script": "back-end/data_editor.py",
+      "args": [
+        "list"
+      ],
+      "writes": false,
+      "needs": [],
+      "description": "List backend record files and collection counts.",
+      "kind": "instruction"
+    },
+    "records.show": {
+      "script": "back-end/data_editor.py",
+      "args": [
+        "show",
+        "{file}",
+        "{collection}"
+      ],
+      "writes": false,
+      "needs": [
+        "file alias: progression, outside, or growth",
+        "collection name",
+        "optional record id"
+      ],
+      "description": "Show a backend collection or a selected record.",
+      "kind": "instruction"
+    },
+    "records.capture": {
+      "script": "back-end/data_editor.py",
+      "args": ["capture", "{metric_id}", "--scope", "{scope}", "--unit", "{unit}", "--value", "{value}", "--day", "{day}", "--source", "{source}"],
+      "writes": true,
+      "needs": ["metric id", "scope", "unit", "value", "day", "source", "explicit approval"],
+      "description": "Capture a non-linear progression observation with its source and history.",
+      "kind": "instruction"
+    },
+    "records.add": {
+      "script": "back-end/data_editor.py",
+      "args": [
+        "add",
+        "{file}",
+        "{collection}",
+        "--set",
+        "{field=value}"
+      ],
+      "writes": true,
+      "needs": [
+        "file alias",
+        "collection",
+        "field=value pairs",
+        "explicit approval"
+      ],
+      "description": "Add a validated backend record and create a backup before saving.",
+      "kind": "instruction"
+    },
+    "records.edit": {
+      "script": "back-end/data_editor.py",
+      "args": [
+        "edit",
+        "{file}",
+        "{collection}",
+        "{record_id}",
+        "--set",
+        "{field=value}"
+      ],
+      "writes": true,
+      "needs": [
+        "file alias",
+        "collection",
+        "record id",
+        "field=value pairs",
+        "explicit approval"
+      ],
+      "description": "Edit a validated backend record and create a backup before saving.",
+      "kind": "instruction"
+    },
+    "state.show": {
+      "script": "back-end/state_memory.py",
+      "args": [
+        "show"
+      ],
+      "writes": false,
+      "needs": [],
+      "description": "Show the saved blank new-game baseline metadata and included files.",
+      "kind": "instruction"
+    },
+    "state.capture": {
+      "script": "back-end/state_memory.py",
+      "args": [
+        "capture"
+      ],
+      "writes": true,
+      "needs": [
+        "explicit setup or maintenance authorization"
+      ],
+      "description": "Capture or replace the saved blank-campaign baseline.",
+      "kind": "instruction"
+    },
+    "state.reset": {
+      "script": "back-end/state_memory.py",
+      "args": [
+        "reset",
+        "--approve"
+      ],
+      "writes": true,
+      "needs": [
+        "explicit player reset approval"
+      ],
+      "description": "Restore campaign records to the saved blank new-game baseline and create a backup.",
+      "kind": "instruction"
+    },
+    "assumption.fill": {
+      "script": "assumption_wizard.py",
+      "args": [
+        "--gap",
+        "{gap}",
+        "--authorize"
+      ],
+      "writes": true,
+      "needs": [
+        "missing gap",
+        "explicit player authorization"
+      ],
+      "description": "Create a bounded provisional assumption after the player authorizes delegation.",
+      "kind": "instruction"
+    },
+    "specialist.create.direct": {
+      "script": "in-game/create_specialist.py",
+      "args": [
+        "--type",
+        "{specialist_type}",
+        "--name",
+        "{name}",
+        "--use",
+        "{use}",
+        "--system-prompt",
+        "{system_prompt}"
+      ],
+      "writes": true,
+      "needs": [
+        "specialist type",
+        "name",
+        "use",
+        "system prompt",
+        "explicit setup approval"
+      ],
+      "description": "Create or replace a branch or character specialist from approved fields.",
+      "kind": "instruction"
+    },
+    "specialist.create.from_prompt": {
+      "script": "in-game/create_specialist.py",
+      "args": [
+        "--prompt",
+        "{prompt}"
+      ],
+      "writes": true,
+      "needs": [
+        "specialist creation prompt",
+        "explicit setup approval"
+      ],
+      "description": "Ask the create model to propose and store a new specialist.",
+      "kind": "instruction"
+    },
+    "admin.question": {
+      "script": "out-game/admin_agent.py",
+      "args": [
+        "--question",
+        "{question}"
+      ],
+      "writes": true,
+      "needs": [
+        "out-of-character question"
+      ],
+      "description": "Analyze an OOC question using specialist findings and save a pending administrative proposal.",
+      "kind": "instruction"
+    },
+    "lore.plan": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "plan",
+        "{proposal_id}",
+        "--approve"
+      ],
+      "writes": true,
+      "needs": [
+        "approved proposal id"
+      ],
+      "description": "Convert an approved administrative proposal into an exact append-only edit plan.",
+      "kind": "instruction"
+    },
+    "lore.apply": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "apply",
+        "{plan_id}",
+        "--approve"
+      ],
+      "writes": true,
+      "needs": [
+        "approved edit-plan id"
+      ],
+      "description": "Apply an approved, hash-bound edit plan and write an audit receipt.",
+      "kind": "instruction"
+    },
+    "index.refresh": {
+      "script": "in-game/index_markdown_headers.py",
+      "args": [
+        "--no-ai"
+      ],
+      "writes": true,
+      "needs": [],
+      "description": "Rebuild the Markdown heading index after approved campaign-file changes.",
+      "kind": "instruction"
+    },
+    "admin.stage_start": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "stage-start",
+        "{proposal_id}",
+        "--sequence",
+        "{sequence}",
+        "--approve"
+      ],
+      "writes": true,
+      "needs": [
+        "approved proposal id",
+        "sequence name, such as status_sheet"
+      ],
+      "kind": "instruction",
+      "description": "Begin a staged edit and show only the first smallest record unit for approval."
+    },
+    "admin.stage_show": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "stage-show",
+        "{session_id}"
+      ],
+      "writes": false,
+      "needs": [
+        "staged edit session id, such as ES-0001"
+      ],
+      "kind": "instruction",
+      "description": "Show only the current staged record unit awaiting approval."
+    },
+    "admin.stage_approve": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "stage-approve",
+        "{session_id}",
+        "--approve"
+      ],
+      "writes": true,
+      "needs": [
+        "staged edit session id, such as ES-0001"
+      ],
+      "kind": "instruction",
+      "description": "Approve and write only the current staged unit, then prepare the next unit."
+    },
+    "admin.stage_reject": {
+      "script": "out-game/admin_editor.py",
+      "args": [
+        "stage-reject",
+        "{session_id}",
+        "--feedback",
+        "{feedback}"
+      ],
+      "writes": true,
+      "needs": [
+        "staged edit session id",
+        "revision feedback"
+      ],
+      "kind": "instruction",
+      "description": "Reject only the current staged unit and request a revision."
+    }
+  }
+}

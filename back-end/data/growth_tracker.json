@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "visibility": "hidden",
+  "description": "Values that change as time passes.",
+  "fields": {
+    "id": "unique id, e.g. GRW-0001",
+    "owner": "character or business",
+    "name": "HP, MP, money, or another tracked value",
+    "unit": "unit of the value",
+    "current": "current value",
+    "max": "maximum value, or null",
+    "growth_per_phase": "change per phase, or null",
+    "source": "source record, or null",
+    "last_changed": "{day, phase} of the last change"
+  },
+  "values": []
+}

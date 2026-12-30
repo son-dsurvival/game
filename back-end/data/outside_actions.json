@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "visibility": "hidden",
+  "description": "Off-screen actions by characters and progression on buildings or projects.",
+  "fields": {
+    "id": "unique id, e.g. OUT-0001",
+    "actor": "character doing the action",
+    "action": "what the character is doing",
+    "target": "building, project, or other object, or null",
+    "status": "active | completed | interrupted | blocked",
+    "total_phases": "phases needed",
+    "phases_remaining": "phases left",
+    "progress": "numeric progress, or null",
+    "started": "{day, phase} where the action began",
+    "numbers": "lead resolver numbers",
+    "log": "list of time-stamped events"
+  },
+  "actions": []
+}

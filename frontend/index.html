@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campaign Records</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Campaign administration</p>
+      <h1>Campaign Records</h1>
+    </div>
+    <div class="top-actions">
+      <button id="refresh-btn" class="button secondary">Refresh</button>
+      <button id="add-file-btn" class="button primary">Add file</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="file-panel panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Markdown files</h2>
+          <p id="file-count" class="muted"></p>
+        </div>
+      </div>
+      <input id="file-filter" class="input" type="search" placeholder="Filter files">
+      <div id="file-list" class="file-list" aria-live="polite"></div>
+    </aside>
+
+    <section class="workspace">
+      <div id="empty-state" class="panel empty-state">
+        <span class="empty-icon">✦</span>
+        <h2>Select a record</h2>
+        <p>Choose a Markdown file to inspect its template, edit its content, validate it, and submit an approved save.</p>
+      </div>
+
+      <div id="editor-view" class="hidden">
+        <section class="panel editor-header">
+          <div>
+            <p id="editor-status" class="eyebrow">Record editor</p>
+            <h2 id="editor-title"></h2>
+            <p id="editor-path" class="muted"></p>
+          </div>
+          <div id="editor-badges" class="badges"></div>
+        </section>
+
+        <section class="editor-grid">
+          <div class="panel editor-panel">
+            <div class="editor-toolbar">
+              <span id="dirty-state" class="muted">Loaded from disk</span>
+              <button id="preview-btn" class="button secondary small">Preview</button>
+            </div>
+            <textarea id="content-editor" spellcheck="false" aria-label="Markdown content"></textarea>
+            <div class="save-row">
+              <button id="validate-btn" class="button secondary">Validate template</button>
+              <label class="approval-check"><input id="approval-check" type="checkbox"> I approve this file write</label>
+              <button id="save-btn" class="button primary" disabled>Save approved changes</button>
+            </div>
+            <div id="validation-result" class="validation"></div>
+          </div>
+
+          <aside class="panel template-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Contract</p>
+                <h3 id="template-title">Template</h3>
+              </div>
+            </div>
+            <div id="template-guidance" class="guidance"></div>
+            <details>
+              <summary>View template source</summary>
+              <pre id="template-source"></pre>
+            </details>
+          </aside>
+        </section>
+
+        <section id="preview-panel" class="panel preview-panel hidden">
+          <div class="panel-heading"><h3>Preview</h3><button id="close-preview-btn" class="button secondary small">Close</button></div>
+          <div id="preview-content" class="markdown-preview"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="add-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">New record</p><h2 id="add-title">Add a Markdown file</h2></div><button id="close-modal-btn" class="icon-button">×</button></div>
+      <p class="muted">The file is created as a draft from its required template. It is not an established campaign fact until its content is approved.</p>
+      <label class="field-label" for="record-kind">Record type</label>
+      <select id="record-kind" class="input">
+        <option value="record">Standard record</option>
+        <option value="branch">Character-owned Branch</option>
+      </select>
+      <div id="standard-fields">
+        <label class="field-label" for="new-filename">Filename</label>
+        <input id="new-filename" class="input" placeholder="records/new_record.md" pattern=".*\\.md$">
+        <label class="field-label" for="new-template">Required template</label>
+        <select id="new-template" class="input"></select>
+      </div>
+      <div id="branch-fields" class="hidden">
+        <label class="field-label" for="branch-owner">Character owner</label>
+        <input id="branch-owner" class="input" placeholder="Character name">
+        <label class="field-label" for="branch-name">Branch name</label>
+        <input id="branch-name" class="input" placeholder="Branch domain">
+        <p class="notice">Branch files are created under <code>data/markdown_files/branches/</code> and require Branch discovery evidence and approval.</p>
+      </div>
+      <div id="add-error" class="error-box hidden"></div>
+      <div class="modal-actions"><button id="cancel-add-btn" class="button secondary">Cancel</button><button id="create-file-btn" class="button primary">Add file</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

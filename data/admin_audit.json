@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "receipts": [
+    {
+      "id": "AR-0001",
+      "staged_session": "ES-0001",
+      "proposal_id": "AP-STAGE",
+      "unit": "identity",
+      "file": "status sheet.md",
+      "section": "Character Status",
+      "before_sha256": "f68c014676f78f143f8362ba39e70f36f2a369fd310b627087a87fcc6f0558b0",
+      "after_sha256": "5dbff1ab3aa8e7bca03ec4aea8d3b06442a92501eaa456a2fc9126bb4a3c1d39",
+      "applied_at": "2026-12-28T23:19:37.585524+00:00"
+    }
+  ]
+}

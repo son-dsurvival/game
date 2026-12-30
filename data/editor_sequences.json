@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "sequences": {
+    "status_sheet": {
+      "target_file": "status sheet.md",
+      "reference": "examples/status sheet.md",
+      "description": "Build a status sheet one approved section at a time.",
+      "units": [
+        {
+          "id": "identity",
+          "label": "Identity",
+          "section": "Character Status",
+          "instruction": "Write only the Identity section. Include the exact heading and the character's name, age, race, tier, levels, and XP only when established."
+        },
+        {
+          "id": "current_condition",
+          "label": "Current condition",
+          "section": "Character Status",
+          "instruction": "Write only the Current Condition section. Include current health, location, status, and other condition facts only when established."
+        },
+        {
+          "id": "core_stats",
+          "label": "Core stats",
+          "section": "Character Status",
+          "instruction": "Write only the Core Stats section. Include STR, AGI, END, INT, WIS, and PRE only when established. Do not calculate derived stats here."
+        },
+        {
+          "id": "derived_stats",
+          "label": "Derived stats",
+          "section": "Character Status",
+          "instruction": "Write only the Derived Stats section. Include formulas and numeric results only when supported by the approved core stats and rules."
+        },
+        {
+          "id": "stat_modifiers_STR",
+          "label": "STR modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the STR stat-modifier group. Include all approved STR modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write AGI, END, INT, WIS, or PRE modifiers. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        },
+        {
+          "id": "stat_modifiers_AGI",
+          "label": "AGI modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the AGI stat-modifier group. Include all approved AGI modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write other stat groups. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        },
+        {
+          "id": "stat_modifiers_END",
+          "label": "END modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the END stat-modifier group. Include all approved END modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write other stat groups. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        },
+        {
+          "id": "stat_modifiers_INT",
+          "label": "INT modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the INT stat-modifier group. Include all approved INT modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write other stat groups. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        },
+        {
+          "id": "stat_modifiers_WIS",
+          "label": "WIS modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the WIS stat-modifier group. Include all approved WIS modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write other stat groups. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        },
+        {
+          "id": "stat_modifiers_PRE",
+          "label": "PRE modifiers",
+          "section": "Character Status",
+          "instruction": "Write only the PRE stat-modifier group. Include all approved PRE modifiers in this proposal. If a focus modifier is supplied, write only that modifier. Do not write other stat groups. If the Stat Modifiers heading does not already exist in the file, include ### Stat Modifiers before this group."
+        }
+      ]
+    },
+    "class_record": {
+      "target_file": "class registry.md",
+      "reference": "examples/class registry.md",
+      "description": "Build one character class record one approved unit at a time.",
+      "units": [
+        {
+          "id": "class_identity",
+          "label": "Class identity",
+          "section": "Class Definitions",
+          "instruction": "Write only the class name, domain, purpose, allowed holders, status, and boundaries."
+        },
+        {
+          "id": "class_overview",
+          "label": "Class overview",
+          "section": "Class Definitions",
+          "instruction": "Write only the class overview and core mechanism. Do not write progression or modifiers yet."
+        },
+        {
+          "id": "class_progression",
+          "label": "Class progression",
+          "section": "Class Definitions",
+          "instruction": "Write only the tier or level progression table, with requirements and limits established by the proposal."
+        },
+        {
+          "id": "class_requirements",
+          "label": "Connection or eligibility requirements",
+          "section": "Class Definitions",
+          "instruction": "Write only eligibility, activation, consent, ownership, capability, or understanding requirements relevant to this class."
+        },
+        {
+          "id": "class_capability",
+          "label": "Capability and hardware rules",
+          "section": "Class Definitions",
+          "instruction": "Write only capability, processing, overload, or resource boundaries of this class."
+        },
+        {
+          "id": "class_applications",
+          "label": "Applications and unlocked functions",
+          "section": "Class Definitions",
+          "instruction": "Write only established applications or functions. Clearly mark possibilities as unconfirmed."
+        },
+        {
+          "id": "class_growth",
+          "label": "Growth model",
+          "section": "Class Definitions",
+          "instruction": "Write only growth axes, XP, tier growth ranges, level-up effects, and advancement limits that are established."
+        },
+        {
+          "id": "class_balance",
+          "label": "Balance and design boundaries",
+          "section": "Class Definitions",
+          "instruction": "Write only balance rules, non-automatic effects, and what the class cannot do."
+        },
+        {
+          "id": "class_modifiers",
+          "label": "Class modifiers",
+          "section": "Class Definitions",
+          "instruction": "Write only approved class modifiers, including effect, activation, limits, stacking, and growth rules."
+        },
+        {
+          "id": "class_architecture",
+          "label": "System architecture",
+          "section": "Class Definitions",
+          "instruction": "Write only the approved relationship between tiers, applications, modifiers, and individual capability."
+        }
+      ]
+    },
+    "branch_record": {
+      "target_file": "business.md",
+      "reference": "examples/business.md",
+      "description": "Build one character-owned Branch record after the Branch has been approved for unlock.",
+      "units": [
+        {
+          "id": "branch_identity",
+          "label": "Branch identity",
+          "section": "Branch Definitions",
+          "instruction": "Write only the owner, Branch name, domain, and Branch state: unrecognized, candidate, or unlocked."
+        },
+        {
+          "id": "branch_discovery",
+          "label": "Branch discovery evidence",
+          "section": "Branch Definitions",
+          "instruction": "Write only the resolved event or action, evidence, and approval that established or proposed this Branch."
+        },
+        {
+          "id": "branch_activation",
+          "label": "Activation conditions",
+          "section": "Branch Definitions",
+          "instruction": "Write only when this Branch is relevant and what conditions activate it."
+        },
+        {
+          "id": "branch_operation",
+          "label": "Branch operations",
+          "section": "Branch Definitions",
+          "instruction": "Write only domain-specific choices, procedures, rules, and current operations. Keep them scoped to this Branch."
+        },
+        {
+          "id": "branch_resources",
+          "label": "Branch resources and relationships",
+          "section": "Branch Definitions",
+          "instruction": "Write only established resources, relationships, staff, facilities, or links belonging to this Branch."
+        },
+        {
+          "id": "branch_consequences",
+          "label": "Branch consequences and limits",
+          "section": "Branch Definitions",
+          "instruction": "Write only rewards, risks, costs, consequences, and boundaries. Do not create automatic capabilities."
+        },
+        {
+          "id": "branch_links",
+          "label": "Connected Branches",
+          "section": "Branch Definitions",
+          "instruction": "Write only supported links to other unlocked Branches."
+        },
+        {
+          "id": "branch_persistence",
+          "label": "Branch persistence",
+          "section": "Branch Definitions",
+          "instruction": "Write only persistence, dormant status, closure, transformation, or removal rules."
+        }
+      ]
+    },
+    "relationship_record": {
+      "target_file": "character relationship.md",
+      "reference": "examples/character relationship.md",
+      "description": "Build one character or relationship record one approved unit at a time.",
+      "units": [
+        {
+          "id": "relationship_identity",
+          "label": "Character identity",
+          "section": "Character Relationships",
+          "instruction": "Write only the character name, role, tier, and established identity facts."
+        },
+        {
+          "id": "relationship_background",
+          "label": "Background",
+          "section": "Character Relationships",
+          "instruction": "Write only the approved background and history. Do not invent motives or events."
+        },
+        {
+          "id": "relationship_behavior",
+          "label": "Behavior and decision rules",
+          "section": "Character Relationships",
+          "instruction": "Write only established personality, goals, risk tolerance, decision thresholds, response types, and voice rules."
+        },
+        {
+          "id": "relationship_autonomy",
+          "label": "Autonomy and authority",
+          "section": "Character Relationships",
+          "instruction": "Write only what the character decides alone, reports after, escalates before, and refuses."
+        },
+        {
+          "id": "relationship_dynamics",
+          "label": "Relationship dynamics",
+          "section": "Character Relationships",
+          "instruction": "Write only established relationship behavior, current score, tier, and dynamics."
+        },
+        {
+          "id": "relationship_evidence",
+          "label": "Evidence and limits",
+          "section": "Character Relationships",
+          "instruction": "Write only evidence, unresolved questions, and limits on what the relationship record establishes."
+        }
+      ]
+    },
+    "ledger_record": {
+      "target_file": "Ledger Resources.md",
+      "reference": "examples/Ledger Resources.md",
+      "description": "Build the resource ledger one approved category at a time.",
+      "units": [
+        {
+          "id": "ledger_authority",
+          "label": "Ledger authority",
+          "section": "Ledger Resources",
+          "instruction": "Write only the authority and purpose of this ledger."
+        },
+        {
+          "id": "ledger_current",
+          "label": "Current resources",
+          "section": "Ledger Resources",
+          "instruction": "Write only established current currency, inventory, equipment, and personal resources."
+        },
+        {
+          "id": "ledger_materials",
+          "label": "Materials and supplies",
+          "section": "Ledger Resources",
+          "instruction": "Write only established material quantities, grades, stock, and locations."
+        },
+        {
+          "id": "ledger_facilities",
+          "label": "Facilities",
+          "section": "Ledger Resources",
+          "instruction": "Write only established facilities, capacity, location, ownership, and limits."
+        },
+        {
+          "id": "ledger_changes",
+          "label": "Resource changes",
+          "section": "Ledger Resources",
+          "instruction": "Write only approved before, delta, after, and reason records with numeric values."
+        },
+        {
+          "id": "ledger_rules",
+          "label": "Resource rules and notes",
+          "section": "Ledger Resources",
+          "instruction": "Write only approved consumption, maintenance, storage, production, and boundary rules."
+        }
+      ]
+    },
+    "experimentation_record": {
+      "target_file": "Experimentation Register.md",
+      "reference": "examples/Experimentation Register.md",
+      "description": "Build an experimentation record one approved unit at a time.",
+      "units": [
+        {
+          "id": "experiment_authority",
+          "label": "Register authority",
+          "section": "Experimentation Register",
+          "instruction": "Write only the purpose, completeness rule, statuses, and authority of the register."
+        },
+        {
+          "id": "experiment_project",
+          "label": "Active project or hypothesis",
+          "section": "Experimentation Register",
+          "instruction": "Write only one approved active project or hypothesis, including substrate, parents, evidence path, and status."
+        },
+        {
+          "id": "experiment_skill",
+          "label": "Transformation skill or method",
+          "section": "Experimentation Register",
+          "instruction": "Write only one approved skill or method, including cost, effect, boundary, and required conditions."
+        },
+        {
+          "id": "experiment_attempt",
+          "label": "Resolved experiment attempt",
+          "section": "Experimentation Register",
+          "instruction": "Write only one resolved attempt with action, task, margin, result, carryover, lineage, and boundary."
+        },
+        {
+          "id": "experiment_context",
+          "label": "Method and transfer context",
+          "section": "Experimentation Register",
+          "instruction": "Write only approved transfer limits, comparable conditions, and non-transfer boundaries."
+        },
+        {
+          "id": "experiment_completion",
+          "label": "Completed project",
+          "section": "Experimentation Register",
+          "instruction": "Write only a project completion record and its supported outcome."
+        }
+      ]
+    }
+  }
+}

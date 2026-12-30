@@ -1,0 +1,5 @@
+.env
+logs/ai_calls.json
+data/logs/ai_calls.json
+__pycache__/
+*.py[cod]
